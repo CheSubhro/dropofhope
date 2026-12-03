@@ -9,15 +9,33 @@ import requestRoutes from './routes/requests.js'
 import memberRoutes from './routes/members.js'
 import donationRoutes from './routes/donations.js'
 import doctorRoutes from './routes/doctors.js'
+import adminAuthRoutes from './routes/adminAuth.js'
 
 const app = express()
 
+const allowedOrigins = (
+  process.env.CLIENT_ORIGINS ||
+  process.env.CLIENT_ORIGIN ||
+  'http://localhost:5173'
+)
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+
 app.use(helmet())
+
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN,
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true)
+      }
+
+      return callback(new Error('Origin not allowed by CORS'))
+    },
   }),
 )
+
 app.use(express.json({ limit: '100kb' }))
 
 app.use(
@@ -31,9 +49,13 @@ app.use(
 )
 
 app.get('/api/health', (req, res) => {
-  res.json({ success: true, message: 'DropOfHope API is running' })
+  res.json({
+    success: true,
+    message: 'DropOfHope API is running',
+  })
 })
 
+// Public APIs
 app.use('/api/donors', donorRoutes)
 app.use('/api/camps', campRoutes)
 app.use('/api/requests', requestRoutes)
@@ -41,16 +63,25 @@ app.use('/api/members', memberRoutes)
 app.use('/api/donation-confirmations', donationRoutes)
 app.use('/api/doctors', doctorRoutes)
 
+// Admin APIs
+app.use('/api/admin/auth', adminAuthRoutes)
 
-// URL
+// 404
 app.use((req, res) => {
-  res.status(404).json({ success: false, message: 'Not found' })
+  res.status(404).json({
+    success: false,
+    message: 'Not found',
+  })
 })
 
-
+// Error handler
 app.use((err, req, res, next) => {
   console.error(err)
-  res.status(500).json({ success: false, message: 'Something went wrong' })
+
+  res.status(500).json({
+    success: false,
+    message: 'Something went wrong',
+  })
 })
 
 export default app
