@@ -14,8 +14,8 @@ const router = express.Router()
 router.use(requireAdmin)
 
 router.get('/', getAllMembers)
-router.get('/:memberId', getMemberById)
-router.patch('/:memberId/status', updateMemberStatus)
-router.delete('/:memberId', deleteMember)
+router.get('/:applicationId', getMemberById)
+router.patch('/:applicationId/status', updateMemberStatus)
+router.delete('/:applicationId', deleteMember)
 
 export default router

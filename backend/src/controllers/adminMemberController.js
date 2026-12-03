@@ -2,14 +2,23 @@
 import { z } from 'zod'
 import Member from '../models/Member.js'
 
-const listQuerySchema = z.object({
+const querySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(10),
-  search: z.string().trim().max(150).optional().default(''),
+  search: z.string().trim().max(150).default(''),
   district: z.string().trim().max(100).optional(),
+  membershipType: z.enum(['volunteer', 'associate', 'life']).optional(),
   status: z.enum(['pending', 'approved', 'rejected']).optional(),
   sortBy: z
-    .enum(['createdAt', 'updatedAt', 'fullName', 'memberId'])
+    .enum([
+      'createdAt',
+      'updatedAt',
+      'fullName',
+      'applicationId',
+      'membershipType',
+      'district',
+      'status',
+    ])
     .default('createdAt'),
   sortOrder: z.enum(['asc', 'desc']).default('desc'),
 })
@@ -25,7 +34,7 @@ function escapeRegex(value) {
 // GET /api/admin/members
 export async function getAllMembers(req, res, next) {
   try {
-    const parsed = listQuerySchema.safeParse(req.query)
+    const parsed = querySchema.safeParse(req.query)
 
     if (!parsed.success) {
       return res.status(400).json({
@@ -40,6 +49,7 @@ export async function getAllMembers(req, res, next) {
       limit,
       search,
       district,
+      membershipType,
       status,
       sortBy,
       sortOrder,
@@ -48,27 +58,36 @@ export async function getAllMembers(req, res, next) {
     const filter = {}
 
     if (search) {
-      const searchRegex = new RegExp(escapeRegex(search), 'i')
+      const regex = new RegExp(escapeRegex(search), 'i')
 
       filter.$or = [
-        { memberId: searchRegex },
-        { fullName: searchRegex },
-        { mobile: searchRegex },
-        { email: searchRegex },
-        { district: searchRegex },
+        { applicationId: regex },
+        { fullName: regex },
+        { mobile: regex },
+        { email: regex },
+        { profession: regex },
+        { locality: regex },
+        { district: regex },
       ]
     }
 
     if (district) {
-      filter.district = new RegExp(`^${escapeRegex(district)}$`, 'i')
+      filter.district = new RegExp(escapeRegex(district), 'i')
+    }
+
+    if (membershipType) {
+      filter.membershipType = membershipType
     }
 
     if (status) {
       filter.status = status
     }
 
+    const sort = {
+      [sortBy]: sortOrder === 'asc' ? 1 : -1,
+    }
+
     const skip = (page - 1) * limit
-    const sort = { [sortBy]: sortOrder === 'asc' ? 1 : -1 }
 
     const [members, total] = await Promise.all([
       Member.find(filter)
@@ -76,6 +95,7 @@ export async function getAllMembers(req, res, next) {
         .skip(skip)
         .limit(limit)
         .lean(),
+
       Member.countDocuments(filter),
     ])
 
@@ -96,17 +116,17 @@ export async function getAllMembers(req, res, next) {
   }
 }
 
-// GET /api/admin/members/:memberId
+// GET /api/admin/members/:applicationId
 export async function getMemberById(req, res, next) {
   try {
     const member = await Member.findOne({
-      memberId: req.params.memberId,
+      applicationId: req.params.applicationId,
     }).lean()
 
     if (!member) {
       return res.status(404).json({
         success: false,
-        message: 'Member not found',
+        message: 'Member application not found',
       })
     }
 
@@ -119,7 +139,7 @@ export async function getMemberById(req, res, next) {
   }
 }
 
-// PATCH /api/admin/members/:memberId/status
+// PATCH /api/admin/members/:applicationId/status
 export async function updateMemberStatus(req, res, next) {
   try {
     const parsed = statusSchema.safeParse(req.body)
@@ -133,7 +153,7 @@ export async function updateMemberStatus(req, res, next) {
     }
 
     const member = await Member.findOneAndUpdate(
-      { memberId: req.params.memberId },
+      { applicationId: req.params.applicationId },
       { $set: { status: parsed.data.status } },
       { new: true, runValidators: true },
     ).lean()
@@ -141,13 +161,13 @@ export async function updateMemberStatus(req, res, next) {
     if (!member) {
       return res.status(404).json({
         success: false,
-        message: 'Member not found',
+        message: 'Member application not found',
       })
     }
 
     return res.status(200).json({
       success: true,
-      message: 'Member status updated successfully',
+      message: `Member application ${parsed.data.status} successfully`,
       member,
     })
   } catch (error) {
@@ -155,24 +175,24 @@ export async function updateMemberStatus(req, res, next) {
   }
 }
 
-// DELETE /api/admin/members/:memberId
+// DELETE /api/admin/members/:applicationId
 export async function deleteMember(req, res, next) {
   try {
     const member = await Member.findOneAndDelete({
-      memberId: req.params.memberId,
+      applicationId: req.params.applicationId,
     }).lean()
 
     if (!member) {
       return res.status(404).json({
         success: false,
-        message: 'Member not found',
+        message: 'Member application not found',
       })
     }
 
     return res.status(200).json({
       success: true,
-      message: 'Member deleted successfully',
-      memberId: member.memberId,
+      message: 'Member application deleted successfully',
+      deletedMember: member,
     })
   } catch (error) {
     next(error)
