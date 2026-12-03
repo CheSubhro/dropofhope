@@ -16,6 +16,7 @@ import adminRequestRoutes from './routes/adminRequests.js'
 import adminCampRoutes from './routes/adminCamps.js'
 import adminMemberRoutes from './routes/adminMembers.js'
 import adminDoctorRoutes from './routes/adminDoctors.js'
+import adminDonationRoutes from './routes/adminDonations.js'
 
 
 const app = express()
@@ -75,6 +76,7 @@ app.use('/api/admin/requests', adminRequestRoutes)
 app.use('/api/admin/camps', adminCampRoutes)
 app.use('/api/admin/members', adminMemberRoutes)
 app.use('/api/admin/doctors', adminDoctorRoutes)
+app.use('/api/admin/donations', adminDonationRoutes)
 
 
 // Admin APIs
