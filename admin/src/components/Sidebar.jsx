@@ -43,8 +43,9 @@ const menuItems = [
     },
     {
         label: 'Member Management',
-        icon: UserRound,
-        enabled: false,
+        path: '/members',
+        icon: Users,
+        enabled: true,
     },
     {
         label: 'Doctor Management',
