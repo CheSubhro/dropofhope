@@ -12,7 +12,8 @@ import {
     HeartPulse,
     LogOut,
     ClipboardList,
-    CalendarDays
+    CalendarDays,
+    Settings
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
@@ -59,6 +60,12 @@ const menuItems = [
         icon: Wallet,
         enabled: true,
     },
+    {
+        label: 'Account Settings',
+        path: '/settings',
+        icon: Settings,
+        enabled: true,
+    }
 ]
 
 export default function Sidebar({ open, onClose }) {

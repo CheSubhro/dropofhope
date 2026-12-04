@@ -11,6 +11,7 @@ import Camps from './pages/Camps'
 import Members from './pages/Members'
 import Doctors from './pages/Doctors'
 import Donations from './pages/Donations'
+import Settings from './pages/Settings'
 
 export default function App() {
     return (
@@ -26,6 +27,7 @@ export default function App() {
                     <Route path="/members" element={<Members />} />
                     <Route path="/doctors" element={<Doctors />} />
                     <Route path="/donations" element={<Donations />} />
+                    <Route path="/settings" element={<Settings />} />
                 </Route>
             </Route>
 
