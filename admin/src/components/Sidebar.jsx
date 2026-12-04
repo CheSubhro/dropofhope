@@ -7,7 +7,7 @@ import {
     Tent,
     UserRound,
     Stethoscope,
-    HandCoins,
+    Wallet,
     X,
     HeartPulse,
     LogOut,
@@ -55,8 +55,9 @@ const menuItems = [
     },
     {
         label: 'Donation Management',
-        icon: HandCoins,
-        enabled: false,
+        path: '/donations',
+        icon: Wallet,
+        enabled: true,
     },
 ]
 
