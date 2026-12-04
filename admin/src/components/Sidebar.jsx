@@ -23,8 +23,9 @@ const menuItems = [
     },
     {
         label: 'Donor Management',
+        path: '/donors',
         icon: Users,
-        enabled: false,
+        enabled: true,
     },
     {
         label: 'Blood Requests',
