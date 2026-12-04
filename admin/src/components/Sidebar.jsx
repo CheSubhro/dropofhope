@@ -49,8 +49,9 @@ const menuItems = [
     },
     {
         label: 'Doctor Management',
+        path: '/doctors',
         icon: Stethoscope,
-        enabled: false,
+        enabled: true,
     },
     {
         label: 'Donation Management',

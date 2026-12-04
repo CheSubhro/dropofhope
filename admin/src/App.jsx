@@ -9,6 +9,7 @@ import Donors from './pages/Donors'
 import BloodRequests from './pages/BloodRequests'
 import Camps from './pages/Camps'
 import Members from './pages/Members'
+import Doctors from './pages/Doctors'
 
 export default function App() {
     return (
@@ -22,6 +23,7 @@ export default function App() {
                     <Route path="/blood-requests" element={<BloodRequests />} />
                     <Route path="/camps" element={<Camps />} />
                     <Route path="/members" element={<Members />} />
+                    <Route path="/doctors" element={<Doctors />} />
                 </Route>
             </Route>
 
