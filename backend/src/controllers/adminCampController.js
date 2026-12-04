@@ -138,7 +138,7 @@ export async function updateCampStatus(req, res, next) {
     const camp = await Camp.findOneAndUpdate(
       { applicationId: req.params.applicationId },
       { $set: { status: parsed.data.status } },
-      { new: true, runValidators: true },
+      { returnDocument: 'after', runValidators: true }
     ).lean()
 
     if (!camp) {

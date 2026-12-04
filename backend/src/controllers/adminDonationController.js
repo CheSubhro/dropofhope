@@ -140,7 +140,7 @@ export async function updateDonationStatus(req, res, next) {
     const donation = await DonationConfirmation.findOneAndUpdate(
       { confirmationId: req.params.confirmationId },
       { $set: update },
-      { new: true, runValidators: true },
+      { returnDocument: 'after', runValidators: true }
     ).lean()
 
     if (!donation) {

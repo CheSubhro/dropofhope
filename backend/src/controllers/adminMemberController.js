@@ -155,7 +155,7 @@ export async function updateMemberStatus(req, res, next) {
     const member = await Member.findOneAndUpdate(
       { applicationId: req.params.applicationId },
       { $set: { status: parsed.data.status } },
-      { new: true, runValidators: true },
+      { returnDocument: 'after', runValidators: true }
     ).lean()
 
     if (!member) {

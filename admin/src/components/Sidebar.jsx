@@ -11,7 +11,8 @@ import {
     X,
     HeartPulse,
     LogOut,
-    ClipboardList
+    ClipboardList,
+    CalendarDays
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
@@ -36,8 +37,9 @@ const menuItems = [
     },
     {
         label: 'Camp Management',
-        icon: Tent,
-        enabled: false,
+        path: '/camps',
+        icon: CalendarDays,
+        enabled: true,
     },
     {
         label: 'Member Management',

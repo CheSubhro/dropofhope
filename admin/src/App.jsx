@@ -7,6 +7,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import AdminLayout from './layouts/AdminLayout'
 import Donors from './pages/Donors'
 import BloodRequests from './pages/BloodRequests'
+import Camps from './pages/Camps'
 
 export default function App() {
     return (
@@ -18,6 +19,7 @@ export default function App() {
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/donors" element={<Donors />} />
                     <Route path="/blood-requests" element={<BloodRequests />} />
+                    <Route path="/camps" element={<Camps />} />
                 </Route>
             </Route>
 
