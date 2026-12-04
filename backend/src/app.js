@@ -70,6 +70,8 @@ app.use('/api/requests', requestRoutes)
 app.use('/api/members', memberRoutes)
 app.use('/api/donation-confirmations', donationRoutes)
 app.use('/api/doctors', doctorRoutes)
+// Admin APIs
+app.use('/api/admin/auth', adminAuthRoutes)
 app.use('/api/admin/dashboard', adminDashboardRoutes)
 app.use('/api/admin/donors', adminDonorRoutes)
 app.use('/api/admin/requests', adminRequestRoutes)
@@ -79,8 +81,7 @@ app.use('/api/admin/doctors', adminDoctorRoutes)
 app.use('/api/admin/donations', adminDonationRoutes)
 
 
-// Admin APIs
-app.use('/api/admin/auth', adminAuthRoutes)
+
 
 // 404
 app.use((req, res) => {
