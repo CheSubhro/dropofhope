@@ -11,6 +11,7 @@ import {
     X,
     HeartPulse,
     LogOut,
+    ClipboardList
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
@@ -28,9 +29,10 @@ const menuItems = [
         enabled: true,
     },
     {
-        label: 'Blood Requests',
-        icon: Droplets,
-        enabled: false,
+        label: 'Blood Request Management',
+        path: '/blood-requests',
+        icon: ClipboardList,
+        enabled: true,
     },
     {
         label: 'Camp Management',
