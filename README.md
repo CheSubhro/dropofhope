@@ -1,4 +1,4 @@
-# DropOfHope – Admin Panel
+# DropOfHope 
 
 A centralized administration dashboard for managing the DropOfHope blood donation platform.
 
