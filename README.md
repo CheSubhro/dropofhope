@@ -6,6 +6,20 @@ DropOfHope connects blood donors, patients, volunteers, organizations, doctors, 
 
 ---
 
+![Admin](screenshot/admin/screencapture-localhost-5174-blood-requests-2026-12-04-20_31_07.png)
+![Admin](screenshot/admin/screencapture-localhost-5174-camps-2026-12-04-20_31_20.png)
+![Admin](screenshot/admin/screencapture-localhost-5174-dashboard-2026-12-04-20_30_52.png)
+![Admin](screenshot/admin/screencapture-localhost-5174-doctors-2026-12-04-20_31_37.png)
+
+![Admin](screenshot/admin/screencapture-localhost-5174-donations-2026-12-04-20_31_46.png)
+![Admin](screenshot/admin/screencapture-localhost-5174-donors-2026-12-04-20_30_07.png)
+![Admin](screenshot/admin/screencapture-localhost-5174-login-2026-12-04-20_32_57.png)
+![Admin](screenshot/admin/screencapture-localhost-5174-members-2026-12-04-20_31_28.png)
+![Admin](screenshot/admin/screencapture-localhost-5174-settings-2026-12-04-20_31_53.png)
+
+
+
+
 ## Table of Contents
 
 - [Project Overview](#project-overview)
