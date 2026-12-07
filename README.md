@@ -18,6 +18,28 @@ DropOfHope connects blood donors, patients, volunteers, organizations, doctors, 
 ![Admin](screenshot/admin/screencapture-localhost-5174-settings-2026-12-04-20_31_53.png)
 
 
+![Admin](screenshot/website/screencapture-localhost-5173-2026-12-04-20_18_20.png)
+![Admin](screenshot/website/screencapture-localhost-5173-about-2026-12-04-20_19_07.png)
+![Admin](screenshot/website/screencapture-localhost-5173-blog-2026-12-04-20_20_13.png)
+![Admin](screenshot/website/screencapture-localhost-5173-camp-registration-2026-12-04-20_18_50.png)
+
+![Admin](screenshot/website/screencapture-localhost-5173-donate-2026-12-04-20_21_24.png)
+![Admin](screenshot/website/screencapture-localhost-5173-donate-2026-12-04-20_21_45.png)
+![Admin](screenshot/website/screencapture-localhost-5173-donor-registration-2026-12-04-20_18_38.png)
+![Admin](screenshot/website/screencapture-localhost-5173-download-certificate-2026-12-04-20_23_33.png)
+![Admin](screenshot/website/screencapture-localhost-5173-download-certificate-2026-12-04-20_23_54.png)
+
+
+![Admin](screenshot/website/screencapture-localhost-5173-find-doctor-2026-12-04-20_22_59.png)
+![Admin](screenshot/website/screencapture-localhost-5173-gallery-2026-12-04-20_21_10.png)
+![Admin](screenshot/website/screencapture-localhost-5173-join-member-2026-12-04-20_22_39.png)
+![Admin](screenshot/website/screencapture-localhost-5173-organize-camp-2026-12-04-20_24_10.png)
+![Admin](screenshot/website/screencapture-localhost-5173-privacy-2026-12-04-20_24_42.png)
+
+![Admin](screenshot/website/screencapture-localhost-5173-request-blood-2026-12-04-20_22_10.png)
+![Admin](screenshot/website/screencapture-localhost-5173-terms-2026-12-04-20_25_17.png)
+
+
 
 
 ## Table of Contents
